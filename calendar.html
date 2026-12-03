@@ -1021,7 +1021,7 @@
 <script src="https://rie4649.github.io/sekine-store/sekine-auth.js?v=1"></script>
 <script>
 /* ===== Firebase読み取り節約(通信の自動休止・再開) 2026-10 =====
-   ・画面が見えていない(別タブ・最小化・スマホのスリープ)状態が5分続いたら、リアルタイム監視を止めます
+   ・画面が見えていない(別タブ・最小化・スマホのスリープ)状態が30分続いたら、リアルタイム監視を止めます
      → 画面に戻ると自動で再開します
    ・夜間(19時〜翌6時)は、30分さわらなければ休止します(モニター出しっぱなし対策)
      → 画面をタップすると再開、朝6時には自動で再開します
@@ -1030,7 +1030,7 @@
   if(!window.firebase || !firebase.firestore) return;
   var NIGHT_FROM = 19;              // 夜間休止の開始(時)
   var NIGHT_TO   = 6;               // 夜間休止の終了(時)
-  var HIDDEN_WAIT = 5*60*1000;      // 見えなくなってから休止するまで(5分)
+  var HIDDEN_WAIT = 30*60*1000;      // 見えなくなってから休止するまで(30分・12/2: 5分だと戻るたびに全部を読み直して無料枠を使うので長くした)
   var NIGHT_IDLE  = 30*60*1000;     // 夜間、さわらずに休止するまで(30分)
 
   var subs = [], paused = false, reason = '', hiddenTimer = null, lastInput = Date.now(), overlay = null;
@@ -2681,13 +2681,13 @@ function renderKikaiCal(){
     '<button class="kkBtn" onclick="kkPdfMonth(\'A3\')" title="A3の大きさのPDF。開いて印刷すると、プリンターがA3の紙を使います">📄 PDF A3</button><button class="kkBtn" onclick="kkPdfMonth(\'A4\')">📄 PDF A4</button>'+
         '<button class="kkBtn" onclick="kkExcelMonth(\'A3\')">📥 Excel A3</button><button class="kkBtn" onclick="kkExcelMonth(\'A4\')">📥 Excel A4</button>'+
         '<button class="kkBtn line" onclick="kkShareMonth()">LINEで送る</button></div>'+kkImportBar()+'</details>'+
-      '<div style="font-size:11px;color:#a8a29e;text-align:right;margin-top:6px;">版 11/19-1</div>';
+      '<div style="font-size:11px;color:#a8a29e;text-align:right;margin-top:6px;">版 12/2-1</div>';
     if (kkDay) kkRenderDay();
     return;
   }
   document.getElementById("main").innerHTML =
     '<div class="kkBar"><button class="kkBtn main" onclick="kkOpenForm(null)">＋ 機械作業を追加</button><span class="sp"></span>'+
-    '<span class="lbl" style="color:#a8a29e;">版 11/19-1</span><span class="lbl">この月を</span>'+
+    '<span class="lbl" style="color:#a8a29e;">版 12/2-1</span><span class="lbl">この月を</span>'+
     '<button class="kkBtn" onclick="openKikai(monthY, monthM)">📋 月まとめ(一覧表)</button>'+
     '<button class="kkBtn" onclick="kkOpenMulti()">🗓 日を選んでまとめて印刷</button>'+
     '<button class="kkBtn" onclick="kkPrintMonth(\'A3\')">🖨 印刷 A3</button><button class="kkBtn" onclick="kkPrintMonth(\'A4\')">🖨 印刷 A4</button>'+
